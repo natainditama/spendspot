@@ -1,37 +1,68 @@
 import type { CurrencyCode } from "../../lib/utils/format-currency";
+import type { ExpenseCategoryType, PaymentMethodType } from "../../types/database";
 
 export interface DashboardExpenseItem {
   id: string;
   title: string;
   amount: number;
-  iconType: "coffee" | "train" | "fuel" | "custom";
+  category?: ExpenseCategoryType;
+  iconType: "coffee" | "train" | "fuel" | "shopping" | "entertainment" | "utilities" | "custom";
   timeText: string;
   paymentMethod: string;
+  paymentProvider?: string | null;
+  spotName?: string | null;
 }
 
 export interface DashboardGeofenceStatus {
+  spotId?: string;
   spotName: string;
   isSaved: boolean;
+  radiusMeters?: number;
   radiusText: string;
-  paymentMethod: string;
+  paymentMethod: PaymentMethodType | string;
   platformText: string;
   loggedAmount: number;
   isLogged: boolean;
+  distanceMeters?: number;
+}
+
+export interface HomeDashboardSummary {
+  userName: string;
+  avatarUrl: string | null;
+  currency: CurrencyCode;
+  spentToday: number;
+  dailyCap: number;
+  remainingDailyAllowance: number;
+  remainingAiQueries: number;
+  activeGeofence: DashboardGeofenceStatus | null;
+  recentExpenses: DashboardExpenseItem[];
 }
 
 export interface HomeDashboardScreenProps {
   /** User name displayed in header greeting */
   userName?: string;
+  /** User avatar photo URL from profile / OAuth */
+  avatarUrl?: string | null;
   /** Currency code for monetary formatting */
   currency?: CurrencyCode;
   /** Amount spent today */
   spentToday?: number;
   /** Total daily spending cap */
   dailyCap?: number;
+  /** Remaining queries for the daily AI copilot quota */
+  remainingAiQueries?: number;
   /** Active detected geofence spot status */
-  activeGeofence?: DashboardGeofenceStatus;
+  activeGeofence?: DashboardGeofenceStatus | null;
   /** Recent transactions listed in Today's Expenses */
   recentExpenses?: DashboardExpenseItem[];
+  /** Loading state flag while initial dashboard data fetches */
+  isLoading?: boolean;
+  /** Pull-to-refresh active state */
+  isRefreshing?: boolean;
+  /** Callback fired when user triggers pull-to-refresh */
+  onRefresh?: () => void;
+  /** Whether the user has dismissed the 80% commute cap warning */
+  isWarningDismissed?: boolean;
   /** Callback fired when user taps the top notification bell */
   onNotificationPress?: () => void;
   /** Callback fired when user taps the top user avatar */

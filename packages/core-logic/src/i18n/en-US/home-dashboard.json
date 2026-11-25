@@ -1,9 +1,12 @@
 {
   "geofence": {
+    "addSpotPrompt": "Add Transit Spot",
     "detectedDetails": "Detected: {{radius}} • {{payment}}",
     "locationTitle": "Currently at: {{spot}}",
     "loggedTicket": "Logged ({{amount}})",
     "logTicket": "Log Ticket ({{amount}})",
+    "noActiveSpot": "No transit spot detected nearby",
+    "noActiveSpotSubtitle": "Add your regular MRT/KRL station for one-tap commute logging",
     "platformTag": "Platform 2 • Lebak Bulus",
     "savedBadge": "Saved"
   },
@@ -35,6 +38,8 @@
     "scanReceipt": "Scan"
   },
   "recent": {
+    "emptySubtitle": "Tap + below to record your first transaction",
+    "emptyToday": "No expenses recorded today",
     "seeAll": "See All",
     "title": "Today's Expenses"
   }

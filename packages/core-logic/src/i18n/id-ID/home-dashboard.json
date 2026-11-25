@@ -1,9 +1,12 @@
 {
   "geofence": {
+    "addSpotPrompt": "Tambah Titik Transit",
     "detectedDetails": "Terdeteksi: {{radius}} • {{payment}}",
     "locationTitle": "Saat ini di: {{spot}}",
     "loggedTicket": "Dicatat ({{amount}})",
     "logTicket": "Catat Tiket ({{amount}})",
+    "noActiveSpot": "Tidak ada titik transit terdeteksi di sekitar",
+    "noActiveSpotSubtitle": "Tambahkan stasiun MRT/KRL rutin Anda untuk pencatatan perjalanan instan",
     "platformTag": "Peron 2 • Lebak Bulus",
     "savedBadge": "Tersimpan"
   },
@@ -35,6 +38,8 @@
     "scanReceipt": "Pindai"
   },
   "recent": {
+    "emptySubtitle": "Tekan + di bawah untuk mencatat pengeluaran pertama",
+    "emptyToday": "Belum ada pengeluaran hari ini",
     "seeAll": "Lihat Semua",
     "title": "Pengeluaran Hari Ini"
   }

@@ -10,20 +10,11 @@ import { formatCurrency, type CurrencyCode } from "../../lib/utils/format-curren
 import type { DashboardGeofenceStatus } from "./types";
 
 interface HomeGeofenceCardProps {
-  geofence?: DashboardGeofenceStatus;
+  geofence?: DashboardGeofenceStatus | null;
   currency?: CurrencyCode;
   onLogTicketPress?: () => void;
+  isLoading?: boolean;
 }
-
-const DEFAULT_GEOFENCE: DashboardGeofenceStatus = {
-  spotName: "MRT Bundaran HI Station",
-  isSaved: true,
-  radiusText: "45m radius",
-  paymentMethod: "QRIS",
-  platformText: "Platform 2 • Lebak Bulus",
-  loggedAmount: 14000,
-  isLogged: true,
-};
 
 /**
  * Active Geofence Status card for Screen 04 Home Dashboard.
@@ -32,11 +23,64 @@ const DEFAULT_GEOFENCE: DashboardGeofenceStatus = {
  * Streamlined to core detection status and quick action without visual clutter.
  */
 export const HomeGeofenceCard = ({
-  geofence = DEFAULT_GEOFENCE,
+  geofence,
   currency = "IDR",
   onLogTicketPress,
+  isLoading = false,
 }: HomeGeofenceCardProps) => {
   const { t } = useTranslation("home-dashboard");
+
+  if (!geofence) {
+    return (
+      <XStack
+        gap="$3"
+        width="100%"
+        padding="$3.5"
+        borderRadius="$5"
+        borderWidth="$px"
+        alignItems="center"
+        borderColor="$border"
+        backgroundColor="$card"
+        justifyContent="space-between"
+      >
+        <YStack
+          width={42}
+          height={42}
+          flexShrink={0}
+          borderRadius="$3"
+          alignItems="center"
+          justifyContent="center"
+          backgroundColor="$secondary"
+        >
+          <Train size={20} color="$mutedForeground" />
+        </YStack>
+
+        <YStack flex={1}>
+          <SizableText size="$3" fontWeight="700" color="$foreground" letterSpacing={-0.3} numberOfLines={1}>
+            {t("geofence.noActiveSpot", "No transit spot detected nearby")}
+          </SizableText>
+          <Paragraph size="$2" fontWeight="300" color="$mutedForeground" letterSpacing={0} numberOfLines={1}>
+            {t("geofence.noActiveSpotSubtitle", "Add your regular MRT/KRL station for one-tap commute logging")}
+          </Paragraph>
+        </YStack>
+
+        <YStack>
+          <Button
+            buttonSize="sm"
+            borderRadius="$3"
+            variant="secondary"
+            onPress={onLogTicketPress}
+            accessibilityLabel={t("geofence.addSpotPrompt", "Add Transit Spot")}
+          >
+            <SizableText size="$2" fontWeight="600" color="$foreground">
+              {t("geofence.addSpotPrompt", "Add Spot")}
+            </SizableText>
+          </Button>
+        </YStack>
+      </XStack>
+    );
+  }
+
   const formattedTicket = formatCurrency(geofence.loggedAmount, currency);
 
   return (
@@ -83,15 +127,25 @@ export const HomeGeofenceCard = ({
         <Button
           buttonSize="sm"
           borderRadius="$3"
-          variant="secondary"
-          onPress={onLogTicketPress}
-          accessibilityLabel={`Ticket ${formattedTicket}`}
+          variant={geofence.isLogged ? "secondary" : "primary"}
+          onPress={geofence.isLogged ? undefined : onLogTicketPress}
+          disabled={geofence.isLogged || isLoading}
+          accessibilityLabel={
+            geofence.isLogged
+              ? t("geofence.loggedTicket", { amount: formattedTicket, defaultValue: `Logged (${formattedTicket})` })
+              : t("geofence.logTicket", { amount: formattedTicket, defaultValue: `Log Ticket (${formattedTicket})` })
+          }
         >
-          <SizableText size="$2" fontWeight="600" color="$foreground">
-            {t("geofence.loggedTicket", {
-              amount: formattedTicket,
-              defaultValue: `Logged (${formattedTicket})`,
-            })}
+          <SizableText size="$2" fontWeight="600" color={geofence.isLogged ? "$mutedForeground" : "$primaryForeground"}>
+            {geofence.isLogged
+              ? t("geofence.loggedTicket", {
+                  amount: formattedTicket,
+                  defaultValue: `Logged (${formattedTicket})`,
+                })
+              : t("geofence.logTicket", {
+                  amount: formattedTicket,
+                  defaultValue: `Log (${formattedTicket})`,
+                })}
           </SizableText>
         </Button>
       </YStack>

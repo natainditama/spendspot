@@ -1,6 +1,8 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
+import { Pressable } from "react-native";
 
+import { AlertCircle, X } from "@spendspot/ui-components/icons";
 import { XStack, YStack, ZStack } from "@spendspot/ui-components/stacks";
 import { Paragraph, SizableText } from "@spendspot/ui-components/typography";
 
@@ -10,6 +12,7 @@ interface HomeBudgetGaugeCardProps {
   spentToday?: number;
   dailyCap?: number;
   currency?: CurrencyCode;
+  isWarningDismissed?: boolean;
   onDismissWarning?: () => void;
 }
 
@@ -22,6 +25,8 @@ export const HomeBudgetGaugeCard = ({
   spentToday = 68000,
   dailyCap = 100000,
   currency = "IDR",
+  isWarningDismissed = false,
+  onDismissWarning,
 }: HomeBudgetGaugeCardProps) => {
   const { t } = useTranslation("home-dashboard");
 
@@ -36,6 +41,8 @@ export const HomeBudgetGaugeCard = ({
 
   // Dynamic circular progress angles calculated from spentToday and dailyCap
   const clampedPercent = Math.max(0, Math.min(100, dailyCap > 0 ? (spentToday / dailyCap) * 100 : 0));
+  const isApproachingCap = dailyCap > 0 && spentToday >= dailyCap * 0.8 && !isWarningDismissed;
+  const isOverBudget = dailyCap > 0 && spentToday >= dailyCap;
   const firstHalfRotation = clampedPercent > 50 ? 180 : (clampedPercent / 50) * 180;
   const secondHalfRotation = clampedPercent > 50 ? ((clampedPercent - 50) / 50) * 180 : 0;
 
@@ -50,6 +57,45 @@ export const HomeBudgetGaugeCard = ({
       backgroundColor="$card"
       alignItems="center"
     >
+      {/* 80% Threshold / Over-budget warning alert */}
+      {isApproachingCap && (
+        <XStack
+          width="100%"
+          paddingVertical="$2.5"
+          paddingHorizontal="$3.5"
+          borderRadius="$3"
+          backgroundColor="$secondary"
+          alignItems="center"
+          justifyContent="space-between"
+          gap="$2.5"
+        >
+          <XStack gap="$2.5" alignItems="center" flex={1}>
+            <AlertCircle size={18} color="$destructive" />
+            <YStack flex={1}>
+              <SizableText size="$2" fontWeight="700" color="$foreground" numberOfLines={1}>
+                {isOverBudget ? t("hero.overBudgetTitle", "Daily Cap Exceeded") : t("hero.warningTitle")}
+              </SizableText>
+              <Paragraph size="$1" color="$mutedForeground" numberOfLines={1}>
+                {isOverBudget
+                  ? t("hero.overBudgetSubtitle", "You have spent more than your daily budget")
+                  : t("hero.warningSubtitle")}
+              </Paragraph>
+            </YStack>
+          </XStack>
+
+          {onDismissWarning && (
+            <Pressable
+              onPress={onDismissWarning}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              accessibilityRole="button"
+              accessibilityLabel="Dismiss warning"
+            >
+              <X size={16} color="$mutedForeground" />
+            </Pressable>
+          )}
+        </XStack>
+      )}
+
       {/* Circular Budget Ring Meter */}
       <ZStack
         width={GAUGE_SIZE}

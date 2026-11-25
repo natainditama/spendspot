@@ -1,5 +1,5 @@
 import React from "react";
-import { ScrollView } from "react-native";
+import { RefreshControl, ScrollView } from "react-native";
 
 import { YStack } from "@spendspot/ui-components/stacks";
 
@@ -18,11 +18,17 @@ import type { HomeDashboardScreenProps } from "./types";
  */
 export const HomeDashboardScreen = ({
   userName = "Nata",
+  avatarUrl,
   currency = "IDR",
   spentToday = 68000,
   dailyCap = 100000,
+  remainingAiQueries,
   activeGeofence,
   recentExpenses,
+  isLoading = false,
+  isRefreshing = false,
+  onRefresh,
+  isWarningDismissed = false,
   onNotificationPress,
   onProfilePress,
   onLogTicketPress,
@@ -43,6 +49,9 @@ export const HomeDashboardScreen = ({
       nestedScrollEnabled={true}
       keyboardShouldPersistTaps="handled"
       testID={testID}
+      refreshControl={
+        onRefresh ? <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor="#000000" /> : undefined
+      }
     >
       <YStack
         flex={1}
@@ -57,6 +66,7 @@ export const HomeDashboardScreen = ({
         {/* Header Greeting & Live Presence */}
         <HomeDashboardHeader
           userName={userName}
+          avatarUrl={avatarUrl}
           currencyCode={currency}
           currencySymbol={currencySymbol}
           onNotificationPress={onNotificationPress}
@@ -69,15 +79,22 @@ export const HomeDashboardScreen = ({
             spentToday={spentToday}
             dailyCap={dailyCap}
             currency={currency}
+            isWarningDismissed={isWarningDismissed}
             onDismissWarning={onDismissWarning}
           />
 
           {/* Active Geofence Detection Status Card */}
-          <HomeGeofenceCard geofence={activeGeofence} currency={currency} onLogTicketPress={onLogTicketPress} />
+          <HomeGeofenceCard
+            geofence={activeGeofence}
+            currency={currency}
+            onLogTicketPress={onLogTicketPress}
+            isLoading={isLoading}
+          />
         </YStack>
 
         {/* 4 Quick Actions Row */}
         <HomeQuickActions
+          remainingAiQueries={remainingAiQueries}
           onAddExpensePress={onAddExpensePress}
           onScanReceiptPress={onScanReceiptPress}
           onAskAIPress={onAskAIPress}

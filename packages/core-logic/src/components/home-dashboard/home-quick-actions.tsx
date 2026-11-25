@@ -7,6 +7,7 @@ import { XStack, YStack, ZStack } from "@spendspot/ui-components/stacks";
 import { Paragraph, SizableText } from "@spendspot/ui-components/typography";
 
 interface HomeQuickActionsProps {
+  remainingAiQueries?: number;
   onAddExpensePress?: () => void;
   onScanReceiptPress?: () => void;
   onAskAIPress?: () => void;
@@ -22,6 +23,7 @@ interface HomeQuickActionsProps {
  * Powered by Design System Button component.
  */
 export const HomeQuickActions = ({
+  remainingAiQueries,
   onAddExpensePress,
   onScanReceiptPress,
   onAskAIPress,
@@ -122,7 +124,7 @@ export const HomeQuickActions = ({
             backgroundColor="$foreground"
           >
             <SizableText size="$1" fontWeight="800" color="$background" letterSpacing={0} numberOfLines={1}>
-              {t("quickActions.aiBadge", "16")}
+              {remainingAiQueries !== undefined ? String(remainingAiQueries) : t("quickActions.aiBadge", "16")}
             </SizableText>
           </YStack>
         </ZStack>
