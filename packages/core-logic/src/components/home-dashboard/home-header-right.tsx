@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable } from "react-native";
 
+import { Button } from "@spendspot/ui-components/button";
 import { DropdownMenu } from "@spendspot/ui-components/dropdown-menu";
 import { Bell, LogOut, User } from "@spendspot/ui-components/icons";
 import { XStack, YStack } from "@spendspot/ui-components/stacks";
@@ -23,6 +24,7 @@ export const HomeHeaderRight = ({
 }: HomeHeaderRightProps) => {
   const { t } = useTranslation("home-dashboard");
   const { user, profile, session, signOut } = useAuthSession();
+  const [isOpen, setIsOpen] = useState(false);
 
   const displayName = userNameProp || profile?.full_name || session?.user?.user_metadata?.full_name || "User";
   const displayEmail = userEmailProp || session?.user?.email || user?.email || "-";
@@ -68,29 +70,26 @@ export const HomeHeaderRight = ({
       </Pressable>
 
       {/* User Profile Dropdown Menu */}
-      <DropdownMenu>
+      <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
         <DropdownMenu.Trigger asChild>
-          <Pressable
+          <Button
+            width={32}
+            height={32}
+            borderRadius="$full"
+            padding={0}
+            alignItems="center"
+            justifyContent="center"
+            backgroundColor="$foreground"
+            pressStyle={{ opacity: 0.7 }}
+            onPress={() => setIsOpen((prev) => !prev)}
             accessibilityRole="button"
             accessibilityLabel={t("menu.account", "User Profile")}
-            android_ripple={{ color: "transparent" }}
-            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-            style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
           >
-            <YStack
-              width={32}
-              height={32}
-              alignItems="center"
-              borderRadius="$full"
-              justifyContent="center"
-              backgroundColor="$foreground"
-            >
-              <User size={16} color="$background" />
-            </YStack>
-          </Pressable>
+            <User size={16} color="$background" />
+          </Button>
         </DropdownMenu.Trigger>
 
-        <DropdownMenu.Content minWidth={220}>
+        <DropdownMenu.Content minWidth={220} elevation="$4" zIndex={1000}>
           <DropdownMenu.Label>{t("menu.account", "Account")}</DropdownMenu.Label>
 
           {/* User Info (Name & Email) */}
@@ -110,8 +109,14 @@ export const HomeHeaderRight = ({
             key="sign-out"
             destructive
             textValue={t("menu.signOut", "Sign Out")}
-            onSelect={handleSignOut}
-            onPress={handleSignOut}
+            onSelect={() => {
+              setIsOpen(false);
+              void handleSignOut();
+            }}
+            onPress={() => {
+              setIsOpen(false);
+              void handleSignOut();
+            }}
           >
             <XStack gap="$2" alignItems="center">
               <LogOut size={16} color="$destructive" />
