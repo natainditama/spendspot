@@ -1,0 +1,57 @@
+{
+  "categories": {
+    "foodAndBeverage": "Makanan & Minuman",
+    "transportation": "Transportasi",
+    "entertainment": "Hiburan",
+    "others": "Lainnya"
+  },
+  "days": {
+    "mon": "S",
+    "tue": "S",
+    "wed": "R",
+    "thu": "K",
+    "fri": "J",
+    "sat": "S",
+    "sun": "M"
+  },
+  "distribution": {
+    "title": "Distribusi Kategori",
+    "totalSpend": "TOTAL PENGELUARAN",
+    "activeCategories": "{{count}} kategori",
+    "empty": "Belum ada pengeluaran pada periode ini."
+  },
+  "export": {
+    "button": "Ekspor Laporan CSV / PDF",
+    "preparing": "Menyiapkan laporan...",
+    "success": "Laporan berhasil diekspor",
+    "error": "Gagal mengekspor laporan"
+  },
+  "hotspots": {
+    "title": "Titik Komuter Teratas",
+    "pastDays": "{{count}} hari terakhir",
+    "trips": "{{count}} perjalanan",
+    "empty": "Belum ada titik komuter yang dikunjungi pada periode ini."
+  },
+  "metrics": {
+    "totalCommute": "TOTAL KOMUTER",
+    "avgDailySpend": "RATA-RATA HARIAN",
+    "commuteTrendUp": "+{{percent}}% mgg",
+    "commuteTrendDown": "-{{percent}}% mgg",
+    "underCap": "Di bawah batas",
+    "overCap": "Melebihi batas",
+    "perDay": "/ hari"
+  },
+  "period": {
+    "day": "Hari",
+    "week": "Minggu",
+    "month": "Bulan",
+    "year": "Tahun"
+  },
+  "trajectory": {
+    "title": "Trajektori Komuter Harian",
+    "legendTransit": "Transit",
+    "legendOther": "Lainnya",
+    "capLine": "Batas {{amount}}",
+    "thresholdBreached": "Peringatan ambang batas: melebihi batas"
+  }
+}

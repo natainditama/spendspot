@@ -1,0 +1,57 @@
+{
+  "categories": {
+    "foodAndBeverage": "Food & Beverage",
+    "transportation": "Transportation",
+    "entertainment": "Entertainment",
+    "others": "Others"
+  },
+  "days": {
+    "mon": "M",
+    "tue": "T",
+    "wed": "W",
+    "thu": "T",
+    "fri": "F",
+    "sat": "S",
+    "sun": "S"
+  },
+  "distribution": {
+    "title": "Category Distribution",
+    "totalSpend": "TOTAL SPEND",
+    "activeCategories": "{{count}} categories",
+    "empty": "No expenses recorded for this period."
+  },
+  "export": {
+    "button": "Export CSV / PDF Report",
+    "preparing": "Preparing report...",
+    "success": "Report exported successfully",
+    "error": "Failed to export report"
+  },
+  "hotspots": {
+    "title": "Top Commute Hotspots",
+    "pastDays": "Past {{count}} days",
+    "trips": "{{count}} trips",
+    "empty": "No commute spots visited in this period."
+  },
+  "metrics": {
+    "totalCommute": "TOTAL COMMUTE",
+    "avgDailySpend": "AVG DAILY SPEND",
+    "commuteTrendUp": "+{{percent}}% wk",
+    "commuteTrendDown": "-{{percent}}% wk",
+    "underCap": "Under cap",
+    "overCap": "Over cap",
+    "perDay": "/ day"
+  },
+  "period": {
+    "day": "Day",
+    "week": "Week",
+    "month": "Month",
+    "year": "Year"
+  },
+  "trajectory": {
+    "title": "Daily Commute Trajectory",
+    "legendTransit": "Transit",
+    "legendOther": "Other",
+    "capLine": "{{amount}} cap",
+    "thresholdBreached": "Threshold alert: cap exceeded"
+  }
+}

@@ -2,6 +2,7 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
 import enUSAddTransaction from "./en-US/add-transaction.json";
+import enUSAnalyticsTrends from "./en-US/analytics-trends.json";
 import enUSAuth from "./en-US/auth.json";
 import enUSCommon from "./en-US/common.json";
 import enUSGeofenceMap from "./en-US/geofence-map.json";
@@ -9,6 +10,7 @@ import enUSHomeDashboard from "./en-US/home-dashboard.json";
 import enUSOnboarding from "./en-US/onboarding.json";
 import enUSSetupWizard from "./en-US/setup-wizard.json";
 import idIDAddTransaction from "./id-ID/add-transaction.json";
+import idIDAnalyticsTrends from "./id-ID/analytics-trends.json";
 import idIDAuth from "./id-ID/auth.json";
 import idIDCommon from "./id-ID/common.json";
 import idIDGeofenceMap from "./id-ID/geofence-map.json";
@@ -47,6 +49,7 @@ export const resources = {
     "home-dashboard": enUSHomeDashboard,
     "geofence-map": enUSGeofenceMap,
     "add-transaction": enUSAddTransaction,
+    "analytics-trends": enUSAnalyticsTrends,
   },
   "id-ID": {
     common: idIDCommon,
@@ -56,6 +59,7 @@ export const resources = {
     "home-dashboard": idIDHomeDashboard,
     "geofence-map": idIDGeofenceMap,
     "add-transaction": idIDAddTransaction,
+    "analytics-trends": idIDAnalyticsTrends,
   },
 } as const satisfies Record<SupportedLocale, Record<string, unknown>>;
 

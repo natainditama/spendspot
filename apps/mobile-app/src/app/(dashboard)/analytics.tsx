@@ -1,48 +1,128 @@
-import { Tabs } from "expo-router";
-import React from "react";
+import { Tabs, useFocusEffect } from "expo-router";
+import React, { useCallback, useEffect, useState } from "react";
 
-import { TrendingUp } from "@spendspot/ui-components/icons";
-import { YStack } from "@spendspot/ui-components/stacks";
-import { Paragraph, SizableText } from "@spendspot/ui-components/typography";
+import { AnalyticsTrendsScreen } from "@spendspot/core-logic/components/analytics-trends/analytics-trends-screen";
+import type { AnalyticsPeriod, AnalyticsTrendsData } from "@spendspot/core-logic/components/analytics-trends/types";
+import i18n from "@spendspot/core-logic/i18n";
+import { useAuthSession } from "@spendspot/core-logic/providers/auth-session-provider";
+import { getAnalyticsTrendsData } from "@spendspot/core-logic/services/analytics-service";
+import { toast } from "@spendspot/ui-components/toast";
 
 import { dashboardScreenOptions } from "./_layout";
 
 /**
  * Budget Analytics Trends route tab (Screen 07).
- * Commute vs general spending trends, weekly charts, and AI-driven projections.
- * Inherits standard screenOptions and native header styling from root _layout.tsx.
+ * Real-time commute vs general spending charts, geofence threshold comparisons,
+ * category distribution donut ring, and top commute hotspots powered by Supabase.
  */
 export default function AnalyticsRoute() {
+  const { session, profile } = useAuthSession();
+  const userId = session?.user?.id || profile?.user_id || "";
+  const preferredCurrency = profile?.preferred_currency || "IDR";
+
+  const [period, setPeriod] = useState<AnalyticsPeriod>("WEEK");
+  const [data, setData] = useState<AnalyticsTrendsData | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  // Asynchronously fetch real analytics data on mount or when period changes
+  useEffect(() => {
+    let isMounted = true;
+
+    void getAnalyticsTrendsData({
+      userId,
+      period,
+      currency: preferredCurrency,
+    })
+      .then((res) => {
+        if (isMounted) {
+          if (res.success && res.data) {
+            setData(res.data);
+          }
+          setIsLoading(false);
+        }
+      })
+      .catch(() => {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [userId, period, preferredCurrency]);
+
+  // Refresh real data whenever user focuses back on the analytics tab
+  useFocusEffect(
+    useCallback(() => {
+      let isMounted = true;
+
+      void getAnalyticsTrendsData({
+        userId,
+        period,
+        currency: preferredCurrency,
+      }).then((res) => {
+        if (isMounted && res.success && res.data) {
+          setData(res.data);
+        }
+      });
+
+      return () => {
+        isMounted = false;
+      };
+    }, [userId, period, preferredCurrency])
+  );
+
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
+    try {
+      const res = await getAnalyticsTrendsData({
+        userId,
+        period,
+        currency: preferredCurrency,
+      });
+      if (res.success && res.data) {
+        setData(res.data);
+      }
+    } catch {
+      toast.error("Error", {
+        description: "Failed to refresh real-time analytics data.",
+      });
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
+  const handlePeriodChange = (newPeriod: AnalyticsPeriod) => {
+    setPeriod(newPeriod);
+  };
+
+  const handleExportReport = async () => {
+    toast("Generating Report", {
+      description: `Exporting ${period.toLowerCase()} commute analytics (CSV & PDF).`,
+    });
+  };
+
   return (
     <>
       <Tabs.Screen
         options={{
           ...dashboardScreenOptions,
+          headerShown: true,
+          title: i18n.t("home-dashboard:nav.analytics", "Analytics"),
         }}
       />
-      <YStack flex={1} backgroundColor="$background" alignItems="center" justifyContent="center" padding="$6" gap="$4">
-        <YStack
-          width={72}
-          height={72}
-          borderRadius="$full"
-          backgroundColor="$secondary"
-          alignItems="center"
-          justifyContent="center"
-          borderWidth="$px"
-          borderColor="$border"
-        >
-          <TrendingUp size={32} color="$foreground" />
-        </YStack>
-
-        <YStack gap="$1.5" alignItems="center">
-          <SizableText size="$6" fontWeight="800" color="$foreground" textAlign="center">
-            Spending & Commute Trends
-          </SizableText>
-          <Paragraph size="$2" color="$mutedForeground" textAlign="center" maxWidth={300}>
-            Detailed weekly analytics comparing commute transit versus lifestyle spending.
-          </Paragraph>
-        </YStack>
-      </YStack>
+      <AnalyticsTrendsScreen
+        data={data ?? undefined}
+        currency={preferredCurrency}
+        period={period}
+        onPeriodChange={handlePeriodChange}
+        onExportReport={handleExportReport}
+        isLoading={isLoading}
+        isRefreshing={isRefreshing}
+        onRefresh={handleRefresh}
+      />
     </>
   );
 }
