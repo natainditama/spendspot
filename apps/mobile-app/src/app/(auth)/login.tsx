@@ -33,7 +33,7 @@ export default function LoginRoute() {
       if (result.isSetupCompleted) {
         router.replace("/(dashboard)" as never);
       } else {
-        router.replace("/(setup)" as never);
+        router.replace("/setup" as never);
       }
     } else {
       toast.error("Sign In Failed", {
@@ -55,7 +55,7 @@ export default function LoginRoute() {
       if (result.isSetupCompleted) {
         router.replace("/(dashboard)" as never);
       } else {
-        router.replace("/(setup)" as never);
+        router.replace("/setup" as never);
       }
     } else {
       if (result.error && !result.error.toLowerCase().includes("cancel")) {

@@ -29,7 +29,7 @@ export default function IndexRoute() {
       return <Redirect href="/(dashboard)" />;
     }
 
-    return <Redirect href="/(setup)" />;
+    return <Redirect href="/setup" />;
   }
 
   return <Redirect href="/onboarding" />;

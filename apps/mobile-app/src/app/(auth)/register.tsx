@@ -37,7 +37,7 @@ export default function RegisterRoute() {
       if (result.isSetupCompleted) {
         router.replace("/(dashboard)" as never);
       } else {
-        router.replace("/(setup)" as never);
+        router.replace("/setup" as never);
       }
     } else {
       toast.error("Registration Failed", {
@@ -59,7 +59,7 @@ export default function RegisterRoute() {
       if (result.isSetupCompleted) {
         router.replace("/(dashboard)" as never);
       } else {
-        router.replace("/(setup)" as never);
+        router.replace("/setup" as never);
       }
     } else {
       if (result.error && !result.error.toLowerCase().includes("cancel")) {

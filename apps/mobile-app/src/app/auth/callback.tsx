@@ -76,7 +76,7 @@ export default function AuthCallbackRoute() {
       // 3. Fallback if route was opened directly without auth query/hash
       if (!hasAuthData) {
         if (authStateRef.current.isAuthenticated) {
-          router.replace(authStateRef.current.isSetupCompleted ? ("/(dashboard)" as never) : ("/(setup)" as never));
+          router.replace(authStateRef.current.isSetupCompleted ? ("/(dashboard)" as never) : ("/setup" as never));
         } else {
           router.replace("/onboarding" as never);
         }
@@ -122,7 +122,7 @@ export default function AuthCallbackRoute() {
       }
 
       // 6. Handle standard sign in / sign up callback
-      router.replace(result.isSetupCompleted ? ("/(dashboard)" as never) : ("/(setup)" as never));
+      router.replace(result.isSetupCompleted ? ("/(dashboard)" as never) : ("/setup" as never));
     };
 
     void handleCallback();

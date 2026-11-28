@@ -1,0 +1,59 @@
+{
+  "actions": {
+    "saveTransaction": "Simpan Transaksi",
+    "saving": "Menyimpan..."
+  },
+  "amount": {
+    "label": "Jumlah",
+    "placeholder": "0",
+    "quickAdd": "Tambah Cepat"
+  },
+  "category": {
+    "label": "Kategori",
+    "FOOD_AND_BEVERAGE": "Makanan & Minuman",
+    "TRANSPORTATION": "Transportasi",
+    "HOUSING_AND_UTILITIES": "Tempat Tinggal & Tagihan",
+    "EDUCATION": "Pendidikan",
+    "HEALTHCARE": "Kesehatan",
+    "ENTERTAINMENT": "Hiburan",
+    "SHOPPING": "Belanja",
+    "FINANCIAL": "Keuangan",
+    "OTHER": "Lainnya"
+  },
+  "header": {
+    "title": "Catat Pengeluaran",
+    "cancel": "Batal",
+    "save": "Simpan"
+  },
+  "notes": {
+    "label": "Catatan",
+    "placeholder": "mis. Kopi susu pagi sebelum meeting kantor"
+  },
+  "paymentMethod": {
+    "label": "Metode Pembayaran",
+    "qris": "QRIS",
+    "cash": "Tunai",
+    "debitCard": "Debit",
+    "creditCard": "Kredit",
+    "eWallet": "E-Wallet",
+    "bankTransfer": "Transfer",
+    "other": "Lainnya"
+  },
+  "scrollHint": "Geser",
+  "spot": {
+    "detectedNearby": "Terdeteksi di dekat: {{name}}",
+    "unlink": "Lepas",
+    "change": "Ubah",
+    "attach": "Tautkan Spot Transit",
+    "dialogTitle": "Spot Transit",
+    "dialogSubtitle": "Tandai spot transit untuk memantau biaya komuter terhadap batas harian.",
+    "noSpot": "Tanpa Spot (Pengeluaran Umum)",
+    "autoTagged": "Otomatis"
+  },
+  "validation": {
+    "amountRequired": "Harap masukkan jumlah pengeluaran",
+    "amountPositive": "Jumlah harus lebih besar dari nol",
+    "categoryRequired": "Harap pilih kategori",
+    "paymentMethodRequired": "Harap pilih metode pembayaran"
+  }
+}

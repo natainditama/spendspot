@@ -26,6 +26,26 @@ export function formatCurrency(amount: number, currencyCode: CurrencyCode = "IDR
 }
 
 /**
+ * Formats numeric values into localized strings with thousands separators for input fields (without currency symbols).
+ */
+export function formatCurrencyInput(amount: number, currencyCode: CurrencyCode = "IDR"): string {
+  if (!amount) {
+    return "";
+  }
+
+  const config = SUPPORTED_CURRENCIES[currencyCode] || SUPPORTED_CURRENCIES.IDR;
+
+  try {
+    return new Intl.NumberFormat(config.locale, {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: config.fractionDigits,
+    }).format(amount);
+  } catch {
+    return amount.toLocaleString();
+  }
+}
+
+/**
  * Formats monetary values into compact notations for compact views. Abbreviates
  * large numbers for financial dashboards and metric cards.
  */

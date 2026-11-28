@@ -1,0 +1,59 @@
+{
+  "actions": {
+    "saveTransaction": "Save Transaction",
+    "saving": "Saving..."
+  },
+  "amount": {
+    "label": "Amount",
+    "placeholder": "0",
+    "quickAdd": "Quick Add"
+  },
+  "category": {
+    "label": "Category",
+    "FOOD_AND_BEVERAGE": "Food & Beverage",
+    "TRANSPORTATION": "Transportation",
+    "HOUSING_AND_UTILITIES": "Housing & Utilities",
+    "EDUCATION": "Education",
+    "HEALTHCARE": "Healthcare",
+    "ENTERTAINMENT": "Entertainment",
+    "SHOPPING": "Shopping",
+    "FINANCIAL": "Financial",
+    "OTHER": "Other"
+  },
+  "header": {
+    "title": "New Expense",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "notes": {
+    "label": "Note",
+    "placeholder": "e.g. Morning iced latte before commute meeting"
+  },
+  "paymentMethod": {
+    "label": "Payment Method",
+    "qris": "QRIS",
+    "cash": "Cash",
+    "debitCard": "Debit",
+    "creditCard": "Credit",
+    "eWallet": "E-Wallet",
+    "bankTransfer": "Transfer",
+    "other": "Other"
+  },
+  "scrollHint": "Scroll",
+  "spot": {
+    "detectedNearby": "Detected nearby: {{name}}",
+    "unlink": "Unlink",
+    "change": "Change",
+    "attach": "Tag Transit Spot",
+    "dialogTitle": "Transit Spot",
+    "dialogSubtitle": "Tag a transit spot to accurately monitor commute costs against your daily cap.",
+    "noSpot": "None (General Expense)",
+    "autoTagged": "Auto-tagged"
+  },
+  "validation": {
+    "amountRequired": "Please enter an amount",
+    "amountPositive": "Amount must be greater than zero",
+    "categoryRequired": "Please select a category",
+    "paymentMethodRequired": "Please select a payment method"
+  }
+}
