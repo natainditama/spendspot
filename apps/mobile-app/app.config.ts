@@ -6,7 +6,7 @@ import type { ConfigContext, ExpoConfig } from "expo/config";
  */
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: "SpendSpot",
+  name: "Spend Spot",
   slug: "spendspot",
   version: "1.0.0",
   orientation: "portrait",
@@ -28,6 +28,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     predictiveBackGestureEnabled: false,
   },
   plugins: [
+    "expo-image",
     "expo-router",
     "expo-status-bar",
     "expo-web-browser",

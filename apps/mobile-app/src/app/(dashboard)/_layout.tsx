@@ -3,12 +3,11 @@ import React from "react";
 import { Platform, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { HomeHeaderRight } from "@spendspot/core-logic/components/home-dashboard/home-header-right";
 import i18n from "@spendspot/core-logic/i18n";
 import { UserOnlyProvider } from "@spendspot/core-logic/providers/user-only-provider";
 import { lightTheme } from "@spendspot/ui-components/config";
-import { Bell, Home, Map, Sliders, Sparkles, TrendingUp, User } from "@spendspot/ui-components/icons";
-import { XStack, YStack } from "@spendspot/ui-components/stacks";
-import { toast } from "@spendspot/ui-components/toast";
+import { Home, Map, Sliders, Sparkles, TrendingUp } from "@spendspot/ui-components/icons";
 
 import { screenOptions } from "../_layout";
 
@@ -26,47 +25,6 @@ export const dashboardScreenOptions = {
 } as const;
 
 /**
- * Header right action buttons: Notifications bell & User profile shortcut.
- * Disables Android wave animation in favor of subtle iOS-style opacity press.
- */
-function DashboardHeaderRight() {
-  return (
-    <XStack gap="$4" alignItems="center" marginRight="$6">
-      <Pressable
-        onPress={() => toast("Notifications", { description: "No new budget notifications." })}
-        accessibilityRole="button"
-        accessibilityLabel="Notifications"
-        android_ripple={{ color: "transparent" }}
-        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-        style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
-      >
-        <Bell size={20} color="$foreground" />
-      </Pressable>
-
-      <Pressable
-        onPress={() => toast("User Profile", { description: "Account: Nata (IDR)" })}
-        accessibilityRole="button"
-        accessibilityLabel="User Profile"
-        android_ripple={{ color: "transparent" }}
-        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-        style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
-      >
-        <YStack
-          width={32}
-          height={32}
-          alignItems="center"
-          borderRadius="$full"
-          justifyContent="center"
-          backgroundColor="$foreground"
-        >
-          <User size={16} color="$background" />
-        </YStack>
-      </Pressable>
-    </XStack>
-  );
-}
-
-/**
  * Route group layout for the authenticated Home Dashboard experience.
  * Inherits standard screenOptions and header configuration from root _layout.tsx.
  * Provides safe-area bottom elevation and disables Android ripple wave animations.
@@ -81,7 +39,7 @@ export default function DashboardLayout() {
       <Tabs
         screenOptions={{
           ...dashboardScreenOptions,
-          headerRight: () => <DashboardHeaderRight />,
+          headerRight: () => <HomeHeaderRight />,
           tabBarActiveTintColor: lightTheme.foreground,
           tabBarInactiveTintColor: lightTheme.mutedForeground,
           tabBarStyle: {

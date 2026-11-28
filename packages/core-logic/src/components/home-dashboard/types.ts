@@ -88,3 +88,14 @@ export interface HomeDashboardScreenProps {
   /** Test identifier for automated testing */
   testID?: string;
 }
+
+export interface HomeHeaderRightProps {
+  /** Optional custom handler when notification bell is pressed */
+  onNotificationPress?: () => void;
+  /** Optional custom handler when sign out is pressed */
+  onSignOut?: () => Promise<void> | void;
+  /** Optional override for user display name */
+  userName?: string;
+  /** Optional override for user email */
+  userEmail?: string;
+}

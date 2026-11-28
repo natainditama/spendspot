@@ -11,9 +11,11 @@
     "savedBadge": "Saved"
   },
   "header": {
-    "category": "SPENDSPOT LIVE",
+    "category": "SPENDSPOT",
     "currencyBadge": "IDR (Rp)",
     "greeting": "Good morning, {{name}}",
+    "greetingAfternoon": "Good afternoon, {{name}}",
+    "greetingEvening": "Good evening, {{name}}",
     "title": "Home"
   },
   "hero": {
@@ -23,12 +25,24 @@
     "warningSubtitle": "80% daily transport cap reached",
     "warningTitle": "Approaching Commute Limit"
   },
+  "menu": {
+    "account": "Account",
+    "email": "Email",
+    "name": "Name",
+    "signOut": "Sign Out",
+    "signOutError": "Failed to sign out",
+    "signOutSuccess": "Signed out successfully"
+  },
   "nav": {
     "advisor": "AI Advisor",
     "analytics": "Analytics",
     "home": "Home",
     "settings": "Settings",
     "spots": "Spots & Map"
+  },
+  "notifications": {
+    "empty": "No new budget notifications.",
+    "title": "Notifications"
   },
   "quickActions": {
     "addExpense": "Add Exp",
@@ -41,6 +55,6 @@
     "emptySubtitle": "Tap + below to record your first transaction",
     "emptyToday": "No expenses recorded today",
     "seeAll": "See All",
-    "title": "Today's Expenses"
+    "title": "Latest's Expenses"
   }
 }

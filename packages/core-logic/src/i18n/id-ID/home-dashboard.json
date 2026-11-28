@@ -11,9 +11,11 @@
     "savedBadge": "Tersimpan"
   },
   "header": {
-    "category": "SPENDSPOT LIVE",
+    "category": "SPENDSPOT",
     "currencyBadge": "IDR (Rp)",
     "greeting": "Selamat pagi, {{name}}",
+    "greetingAfternoon": "Selamat siang, {{name}}",
+    "greetingEvening": "Selamat malam, {{name}}",
     "title": "Beranda"
   },
   "hero": {
@@ -23,12 +25,24 @@
     "warningSubtitle": "Telah mencapai 80% batas transportasi harian",
     "warningTitle": "Mendekati Batas Perjalanan"
   },
+  "menu": {
+    "account": "Akun",
+    "email": "Email",
+    "name": "Nama",
+    "signOut": "Keluar",
+    "signOutError": "Gagal keluar dari akun",
+    "signOutSuccess": "Berhasil keluar dari akun"
+  },
   "nav": {
     "advisor": "Penasihat AI",
     "analytics": "Analitik",
     "home": "Beranda",
     "settings": "Pengaturan",
     "spots": "Titik & Peta"
+  },
+  "notifications": {
+    "empty": "Tidak ada notifikasi anggaran baru.",
+    "title": "Notifikasi"
   },
   "quickActions": {
     "addExpense": "Tambah",
@@ -41,6 +55,6 @@
     "emptySubtitle": "Tekan + di bawah untuk mencatat pengeluaran pertama",
     "emptyToday": "Belum ada pengeluaran hari ini",
     "seeAll": "Lihat Semua",
-    "title": "Pengeluaran Hari Ini"
+    "title": "Pengeluaran Terbaru"
   }
 }
