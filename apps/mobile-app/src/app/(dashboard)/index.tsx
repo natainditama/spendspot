@@ -1,18 +1,12 @@
-import * as Location from "expo-location";
 import { Tabs, useFocusEffect, useRouter } from "expo-router";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 
 import { HomeDashboardScreen } from "@spendspot/core-logic/components/home-dashboard/home-dashboard-screen";
-import type { HomeDashboardSummary } from "@spendspot/core-logic/components/home-dashboard/types";
 import { CURRENCY_BUDGET_CONFIG, DEFAULT_CURRENCY } from "@spendspot/core-logic/constants/budget-configs";
 import { formatCurrency } from "@spendspot/core-logic/lib/utils/format-currency";
 import { useAuthSession } from "@spendspot/core-logic/providers/auth-session-provider";
-import {
-  getDashboardSummary,
-  logCommuteTicket,
-  subscribeToDashboardUpdates,
-  type Coordinates,
-} from "@spendspot/core-logic/services/dashboard-service";
+import { useDashboardCache } from "@spendspot/core-logic/providers/dashboard-cache-provider";
+import { logCommuteTicket } from "@spendspot/core-logic/services/dashboard-service";
 import { toast } from "@spendspot/ui-components/toast";
 
 import { dashboardScreenOptions } from "./_layout";
@@ -20,93 +14,30 @@ import { dashboardScreenOptions } from "./_layout";
 /**
  * Home Dashboard route screen (Screen 04).
  * Real-time daily budget ring, geofence detection, quick actions, and expense feeds
- * fully integrated with Supabase database tables and real-time subscription channels.
+ * fully integrated with server-side prefetch caching and Supabase realtime channels.
  */
 export default function HomeDashboardRoute() {
   const router = useRouter();
   const { session, profile, refreshProfile } = useAuthSession();
+  const { summary, isSummaryLoading, refreshDashboard, refreshAll } = useDashboardCache();
 
-  const [summary, setSummary] = useState<HomeDashboardSummary | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isWarningDismissed, setIsWarningDismissed] = useState(false);
 
   const userId = session?.user?.id || profile?.user_id || "";
 
-  // Loads current user location if permission is granted
-  const getUserCoordinates = async (): Promise<Coordinates | null> => {
-    try {
-      const { status } = await Location.getForegroundPermissionsAsync();
-      if (status === "granted") {
-        const position = await Location.getCurrentPositionAsync({
-          accuracy: Location.Accuracy.Balanced,
-        });
-        return {
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-        };
-      }
-      return null;
-    } catch {
-      return null;
-    }
-  };
-
-  const loadDashboardData = useCallback(
-    async (showRefreshingState = false) => {
-      if (!userId) {
-        setIsLoading(false);
-        return;
-      }
-
-      if (showRefreshingState) {
-        setIsRefreshing(true);
-      }
-
-      try {
-        const coords = await getUserCoordinates();
-        const response = await getDashboardSummary(userId, coords);
-
-        if (response.success && response.data) {
-          setSummary(response.data);
-        } else if (response.errors) {
-          console.warn("[SpendSpot Dashboard] Failed to load summary:", response.message);
-        }
-      } catch (err) {
-        console.error("[SpendSpot Dashboard] Unexpected error loading dashboard:", err);
-      } finally {
-        setIsLoading(false);
-        setIsRefreshing(false);
-      }
-    },
-    [userId]
-  );
-
-  // Live real-time subscription for transactions changes
-  useEffect(() => {
-    if (!userId) return;
-
-    // Subscribe to live transactions updates via Supabase Realtime channel
-    const unsubscribe = subscribeToDashboardUpdates(userId, () => {
-      console.log("[SpendSpot Dashboard] Real-time transaction change received. Reloading...");
-      void loadDashboardData();
-    });
-
-    return () => {
-      unsubscribe();
-    };
-  }, [userId, loadDashboardData]);
-
-  // Re-fetch fresh data whenever the screen tab regains focus (e.g. returning from Add Transaction modal)
+  // Re-fetch fresh data in background whenever screen regains focus (e.g. returning from Add Transaction)
   useFocusEffect(
     useCallback(() => {
-      void loadDashboardData();
+      void refreshDashboard();
       void refreshProfile();
-    }, [loadDashboardData, refreshProfile])
+    }, [refreshDashboard, refreshProfile])
   );
 
-  const handleRefresh = () => {
-    void loadDashboardData(true);
+  const handleRefresh = async () => {
+    setIsRefreshing(true);
+    await refreshDashboard(true);
+    setIsRefreshing(false);
   };
 
   const handleLogTicketPress = async () => {
@@ -132,7 +63,7 @@ export default function HomeDashboardRoute() {
         toast.success("Ticket Logged!", {
           description: `${spotName} (${formattedAmount}) recorded to daily commute.`,
         });
-        void loadDashboardData();
+        void refreshAll();
       } else {
         toast.error("Failed to log ticket", {
           description: response.message,
@@ -184,6 +115,8 @@ export default function HomeDashboardRoute() {
     });
   };
 
+  const isActuallyLoading = isSummaryLoading && !summary;
+
   return (
     <>
       <Tabs.Screen
@@ -200,7 +133,7 @@ export default function HomeDashboardRoute() {
         remainingAiQueries={summary?.remainingAiQueries}
         activeGeofence={summary?.activeGeofence}
         recentExpenses={summary?.recentExpenses ?? []}
-        isLoading={isLoading}
+        isLoading={isActuallyLoading}
         isRefreshing={isRefreshing}
         onRefresh={handleRefresh}
         isWarningDismissed={isWarningDismissed}

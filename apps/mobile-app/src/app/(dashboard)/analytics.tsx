@@ -2,10 +2,10 @@ import { Tabs, useFocusEffect } from "expo-router";
 import React, { useCallback, useEffect, useState } from "react";
 
 import { AnalyticsTrendsScreen } from "@spendspot/core-logic/components/analytics-trends/analytics-trends-screen";
-import type { AnalyticsPeriod, AnalyticsTrendsData } from "@spendspot/core-logic/components/analytics-trends/types";
+import type { AnalyticsPeriod } from "@spendspot/core-logic/components/analytics-trends/types";
 import i18n from "@spendspot/core-logic/i18n";
 import { useAuthSession } from "@spendspot/core-logic/providers/auth-session-provider";
-import { getAnalyticsTrendsData } from "@spendspot/core-logic/services/analytics-service";
+import { useDashboardCache } from "@spendspot/core-logic/providers/dashboard-cache-provider";
 import { toast } from "@spendspot/ui-components/toast";
 
 import { dashboardScreenOptions } from "./_layout";
@@ -13,78 +13,35 @@ import { dashboardScreenOptions } from "./_layout";
 /**
  * Budget Analytics Trends route tab (Screen 07).
  * Real-time commute vs general spending charts, geofence threshold comparisons,
- * category distribution donut ring, and top commute hotspots powered by Supabase.
+ * category distribution donut ring, and top commute hotspots powered by server-side prefetch cache and Supabase.
  */
 export default function AnalyticsRoute() {
-  const { session, profile } = useAuthSession();
-  const userId = session?.user?.id || profile?.user_id || "";
+  const { profile } = useAuthSession();
   const preferredCurrency = profile?.preferred_currency || "IDR";
 
   const [period, setPeriod] = useState<AnalyticsPeriod>("WEEK");
-  const [data, setData] = useState<AnalyticsTrendsData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const { getAnalytics, isAnalyticsLoading, fetchAnalyticsForPeriod, refreshAnalytics } = useDashboardCache();
+
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  // Asynchronously fetch real analytics data on mount or when period changes
+  const data = getAnalytics(period);
+
+  // Fetch or revalidate analytics whenever period changes
   useEffect(() => {
-    let isMounted = true;
+    void fetchAnalyticsForPeriod(period);
+  }, [period, fetchAnalyticsForPeriod]);
 
-    void getAnalyticsTrendsData({
-      userId,
-      period,
-      currency: preferredCurrency,
-    })
-      .then((res) => {
-        if (isMounted) {
-          if (res.success && res.data) {
-            setData(res.data);
-          }
-          setIsLoading(false);
-        }
-      })
-      .catch(() => {
-        if (isMounted) {
-          setIsLoading(false);
-        }
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [userId, period, preferredCurrency]);
-
-  // Refresh real data whenever user focuses back on the analytics tab
+  // Refresh real data in background whenever user focuses back on the analytics tab
   useFocusEffect(
     useCallback(() => {
-      let isMounted = true;
-
-      void getAnalyticsTrendsData({
-        userId,
-        period,
-        currency: preferredCurrency,
-      }).then((res) => {
-        if (isMounted && res.success && res.data) {
-          setData(res.data);
-        }
-      });
-
-      return () => {
-        isMounted = false;
-      };
-    }, [userId, period, preferredCurrency])
+      void refreshAnalytics(period);
+    }, [period, refreshAnalytics])
   );
 
   const handleRefresh = async () => {
     setIsRefreshing(true);
     try {
-      const res = await getAnalyticsTrendsData({
-        userId,
-        period,
-        currency: preferredCurrency,
-      });
-      if (res.success && res.data) {
-        setData(res.data);
-      }
+      await refreshAnalytics(period, true);
     } catch {
       toast.error("Error", {
         description: "Failed to refresh real-time analytics data.",
@@ -104,6 +61,8 @@ export default function AnalyticsRoute() {
     });
   };
 
+  const isActuallyLoading = isAnalyticsLoading && !data;
+
   return (
     <>
       <Tabs.Screen
@@ -119,7 +78,7 @@ export default function AnalyticsRoute() {
         period={period}
         onPeriodChange={handlePeriodChange}
         onExportReport={handleExportReport}
-        isLoading={isLoading}
+        isLoading={isActuallyLoading}
         isRefreshing={isRefreshing}
         onRefresh={handleRefresh}
       />
