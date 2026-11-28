@@ -1,7 +1,16 @@
 import React from "react";
 
 import { Badge } from "@spendspot/ui-components/badge";
-import { Building2, ChevronRight, Coffee, Home, Train } from "@spendspot/ui-components/icons";
+import {
+  Building2,
+  ChevronRight,
+  Coffee,
+  Gamepad2,
+  Home,
+  MoreHorizontal,
+  ShoppingBag,
+  Train,
+} from "@spendspot/ui-components/icons";
 import { Item } from "@spendspot/ui-components/item";
 import { XStack, YStack } from "@spendspot/ui-components/stacks";
 import { Paragraph, SizableText } from "@spendspot/ui-components/typography";
@@ -24,8 +33,13 @@ export const GeofenceSpotItem = ({ spot, isActive = false, onPress }: GeofenceSp
         return <Coffee size={18} color="#f59e0b" />;
       case "home":
         return <Home size={18} color="#8b5cf6" />;
+      case "shopping":
+        return <ShoppingBag size={18} color="#10b981" />;
+      case "entertainment":
+        return <Gamepad2 size={18} color="#ec4899" />;
+      case "custom":
       default:
-        return <Train size={18} color="$background" />;
+        return <MoreHorizontal size={18} color="#64748b" />;
     }
   };
 
@@ -39,8 +53,13 @@ export const GeofenceSpotItem = ({ spot, isActive = false, onPress }: GeofenceSp
         return "rgba(245, 158, 11, 0.12)";
       case "home":
         return "rgba(139, 92, 246, 0.12)";
+      case "shopping":
+        return "rgba(16, 185, 129, 0.12)";
+      case "entertainment":
+        return "rgba(236, 72, 153, 0.12)";
+      case "custom":
       default:
-        return "$secondary";
+        return "rgba(100, 116, 139, 0.12)";
     }
   };
 
@@ -83,17 +102,15 @@ export const GeofenceSpotItem = ({ spot, isActive = false, onPress }: GeofenceSp
           )}
         </XStack>
 
-        <Paragraph size="$2" color="$mutedForeground" letterSpacing={0} numberOfLines={1}>
+        <Paragraph size="$2" color="$mutedForeground" letterSpacing={-0.2} numberOfLines={1}>
           {spot.categoryLabel} • {spot.radiusMeters}m radius
         </Paragraph>
       </Item.Content>
 
       {/* Trailing Chevron Action */}
       <Item.Actions>
-        <ChevronRight size={20} color="$mutedForeground" />
+        <ChevronRight size={18} color="$mutedForeground" />
       </Item.Actions>
     </Item>
   );
 };
-
-GeofenceSpotItem.displayName = "GeofenceSpotItem";

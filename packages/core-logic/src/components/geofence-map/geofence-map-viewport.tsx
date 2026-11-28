@@ -3,7 +3,17 @@ import { Platform } from "react-native";
 import MapView, { Circle, Marker, PROVIDER_DEFAULT } from "react-native-maps";
 
 import { Button } from "@spendspot/ui-components/button";
-import { Building2, Coffee, Home, Minus, Plus, Train } from "@spendspot/ui-components/icons";
+import {
+  Building2,
+  Coffee,
+  Gamepad2,
+  Home,
+  Minus,
+  MoreHorizontal,
+  Plus,
+  ShoppingBag,
+  Train,
+} from "@spendspot/ui-components/icons";
 import { Skeleton } from "@spendspot/ui-components/skeleton";
 import { XStack, YStack } from "@spendspot/ui-components/stacks";
 import { SizableText } from "@spendspot/ui-components/typography";
@@ -154,8 +164,13 @@ export const GeofenceMapViewport = forwardRef<GeofenceMapViewportRef, GeofenceMa
           return <Coffee size={12} color={color as any} />;
         case "home":
           return <Home size={12} color={color as any} />;
+        case "shopping":
+          return <ShoppingBag size={12} color={color as any} />;
+        case "entertainment":
+          return <Gamepad2 size={12} color={color as any} />;
+        case "custom":
         default:
-          return <Train size={12} color="#ffffff" />;
+          return <MoreHorizontal size={12} color={color as any} />;
       }
     };
 

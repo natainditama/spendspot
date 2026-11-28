@@ -8,7 +8,9 @@
     "lastVisit": "Terakhir {{time}}",
     "radiusLabel": "radius {{radius}}m",
     "autoPayment": "{{method}} Otomatis",
-    "zoneLabel": "zona {{radius}}m"
+    "zoneLabel": "zona {{radius}}m",
+    "emptyTitle": "Belum Ada Titik Komuter",
+    "emptyDescription": "Titik tersimpan akan otomatis muncul di sini bersama geofence."
   },
   "header": {
     "title": "Spot and Map",

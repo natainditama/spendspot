@@ -1,7 +1,22 @@
 /**
  * Category taxonomy for saved transit and commute destinations.
  */
-export type TransitSpotCategory = "transit" | "workplace" | "home" | "foodAndBeverage";
+export type TransitSpotCategory =
+  | "transit"
+  | "workplace"
+  | "home"
+  | "foodAndBeverage"
+  | "shopping"
+  | "entertainment"
+  | "healthcare"
+  | "education"
+  | "financial"
+  | "other";
+
+/**
+ * Icon types supported across transit spot markers and list items.
+ */
+export type TransitSpotIconType = "train" | "building" | "home" | "coffee" | "shopping" | "entertainment" | "custom";
 
 /**
  * Coordinate contract for geofence center point in EPSG:4326 (WGS 84).
@@ -27,7 +42,7 @@ export interface TransitSpot {
   coordinate: MapCoordinate;
   color: string;
   fillColor: string;
-  iconType: "train" | "building" | "home" | "coffee";
+  iconType: TransitSpotIconType;
 }
 
 /**
@@ -49,6 +64,9 @@ export interface GeofenceMapScreenProps {
   onAddSpotPress?: () => void;
   onRecenterPress?: () => void;
   onSearchChange?: (query: string) => void;
+  isLoading?: boolean;
+  onRefresh?: () => void;
+  isRefreshing?: boolean;
   testID?: string;
 }
 
@@ -99,7 +117,7 @@ export interface GeofenceSearchBarProps {
 }
 
 /**
- * Props contract for the expandable saved transit spots bottom sheet.
+ * Props contract for the expandable saved spots bottom sheet card.
  */
 export interface GeofenceBottomSheetProps {
   spots: TransitSpot[];
@@ -108,5 +126,4 @@ export interface GeofenceBottomSheetProps {
   onSelectSpot?: (spot: TransitSpot) => void;
   onAddSpotPress?: () => void;
   open?: boolean;
-  onOpenChange?: (open: boolean) => void;
 }

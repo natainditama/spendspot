@@ -8,7 +8,9 @@
     "lastVisit": "Last {{time}}",
     "radiusLabel": "{{radius}}m radius",
     "autoPayment": "{{method}} Auto",
-    "zoneLabel": "{{radius}}m zone"
+    "zoneLabel": "{{radius}}m zone",
+    "emptyTitle": "No Saved Transit Spots",
+    "emptyDescription": "Saved spots will appear here automatically with geofencing."
   },
   "header": {
     "title": "Spot and Map",
