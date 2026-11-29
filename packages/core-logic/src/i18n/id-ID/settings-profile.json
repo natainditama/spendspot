@@ -1,0 +1,74 @@
+{
+  "dialogs": {
+    "language": {
+      "title": "Pilih Bahasa",
+      "description": "Pilih bahasa tampilan yang kamu inginkan"
+    },
+    "currency": {
+      "title": "Pilih Mata Uang Utama",
+      "description": "Pilih mata uang dasar untuk transaksi dan grafik"
+    },
+    "spotRadius": {
+      "title": "Radius Spot Standar",
+      "description": "Pilih radius deteksi perimeter geofence"
+    }
+  },
+  "footer": {
+    "version": "SpendSpot v1.0.0 (Build 57.0.24)",
+    "tagline": "Dibuat untuk Komuter & Anggaran • spendspot.app"
+  },
+  "header": {
+    "title": "Pengaturan"
+  },
+  "items": {
+    "language": {
+      "title": "Bahasa Pilihan",
+      "description": "Bahasa tampilan aplikasi"
+    },
+    "currency": {
+      "title": "Mata Uang Utama",
+      "description": "Mata uang utama untuk anggaran dan komuter"
+    },
+    "notifications": {
+      "title": "Notifikasi Ambang Batas",
+      "description": "Peringatan saat 80% & 100% batas harian"
+    },
+    "spotRadius": {
+      "title": "Radius Spot Standar",
+      "description": "Radius perimeter geofence default untuk transit baru",
+      "unit": "meter"
+    },
+    "batterySaver": {
+      "title": "Hemat Baterai Geofencing",
+      "description": "Polling adaptif saat perangkat tidak bergerak"
+    },
+    "signOut": {
+      "title": "Keluar Akun",
+      "description": "Akhiri sesi aktif di perangkat ini",
+      "confirmTitle": "Keluar Akun",
+      "confirmMessage": "Apakah kamu yakin ingin keluar dari SpendSpot?",
+      "cancel": "Batal",
+      "confirm": "Keluar"
+    }
+  },
+  "profile": {
+    "proBadge": "Pro: Commute Smart",
+    "freeBadge": "Member Gratis",
+    "editProfile": "Ubah Profil"
+  },
+  "sections": {
+    "preferences": "PREFERENSI",
+    "geofence": "GEOFENCE & LOKASI",
+    "account": "AKUN"
+  },
+  "toasts": {
+    "languageUpdated": "Bahasa berhasil diperbarui",
+    "currencyUpdated": "Mata uang berhasil diperbarui",
+    "notificationsEnabled": "Notifikasi ambang batas diaktifkan",
+    "notificationsDisabled": "Notifikasi ambang batas dinonaktifkan",
+    "batterySaverEnabled": "Mode hemat baterai diaktifkan",
+    "batterySaverDisabled": "Mode hemat baterai dinonaktifkan",
+    "radiusUpdated": "Radius spot standar diubah ke {{radius}}m",
+    "errorUpdate": "Gagal memperbarui pengaturan"
+  }
+}

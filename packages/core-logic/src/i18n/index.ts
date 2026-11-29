@@ -8,6 +8,7 @@ import enUSCommon from "./en-US/common.json";
 import enUSGeofenceMap from "./en-US/geofence-map.json";
 import enUSHomeDashboard from "./en-US/home-dashboard.json";
 import enUSOnboarding from "./en-US/onboarding.json";
+import enUSSettingsProfile from "./en-US/settings-profile.json";
 import enUSSetupWizard from "./en-US/setup-wizard.json";
 import idIDAddTransaction from "./id-ID/add-transaction.json";
 import idIDAnalyticsTrends from "./id-ID/analytics-trends.json";
@@ -16,6 +17,7 @@ import idIDCommon from "./id-ID/common.json";
 import idIDGeofenceMap from "./id-ID/geofence-map.json";
 import idIDHomeDashboard from "./id-ID/home-dashboard.json";
 import idIDOnboarding from "./id-ID/onboarding.json";
+import idIDSettingsProfile from "./id-ID/settings-profile.json";
 import idIDSetupWizard from "./id-ID/setup-wizard.json";
 
 /**
@@ -50,6 +52,7 @@ export const resources = {
     "geofence-map": enUSGeofenceMap,
     "add-transaction": enUSAddTransaction,
     "analytics-trends": enUSAnalyticsTrends,
+    "settings-profile": enUSSettingsProfile,
   },
   "id-ID": {
     common: idIDCommon,
@@ -60,6 +63,7 @@ export const resources = {
     "geofence-map": idIDGeofenceMap,
     "add-transaction": idIDAddTransaction,
     "analytics-trends": idIDAnalyticsTrends,
+    "settings-profile": idIDSettingsProfile,
   },
 } as const satisfies Record<SupportedLocale, Record<string, unknown>>;
 

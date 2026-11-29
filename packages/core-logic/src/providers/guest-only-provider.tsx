@@ -11,19 +11,20 @@ export interface GuestOnlyProviderProps {
 
 /**
  * Route protection provider that restricts access to guest (unauthenticated) users only.
- * If the user is authenticated, they are automatically redirected to the dashboard.
+ * If the user is authenticated, they are automatically redirected to the dashboard (or setup wizard if incomplete).
  * Suppressed when a password recovery flow is active.
  */
-export function GuestOnlyProvider({ children, redirectTo = "/(dashboard)" }: GuestOnlyProviderProps) {
-  const { isAuthenticated, isLoading, isRecoveryMode } = useAuthSession();
+export function GuestOnlyProvider({ children, redirectTo }: GuestOnlyProviderProps) {
+  const { isAuthenticated, isLoading, isRecoveryMode, isSetupCompleted } = useAuthSession();
   const router = useRouter();
   const isRecovery = isRecoveryMode || getIsRecoveryFlow();
 
   useEffect(() => {
     if (!isLoading && isAuthenticated && !isRecovery) {
-      router.replace(redirectTo as never);
+      const destination = redirectTo ?? (isSetupCompleted ? "/(dashboard)" : "/setup");
+      router.replace(destination as never);
     }
-  }, [isAuthenticated, isLoading, isRecovery, redirectTo, router]);
+  }, [isAuthenticated, isLoading, isRecovery, isSetupCompleted, redirectTo, router]);
 
   if (!isLoading && isAuthenticated && !isRecovery) {
     return null;

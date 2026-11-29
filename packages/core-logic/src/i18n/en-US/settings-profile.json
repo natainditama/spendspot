@@ -1,0 +1,74 @@
+{
+  "dialogs": {
+    "language": {
+      "title": "Select Language",
+      "description": "Choose your preferred display language"
+    },
+    "currency": {
+      "title": "Select Default Currency",
+      "description": "Choose the baseline currency for transactions and charts"
+    },
+    "spotRadius": {
+      "title": "Default Spot Radius",
+      "description": "Select the detection radius for transit geofences"
+    }
+  },
+  "footer": {
+    "version": "SpendSpot v1.0.0 (Build 57.0.24)",
+    "tagline": "Designed for Commute & Budget • spendspot.app"
+  },
+  "header": {
+    "title": "Settings"
+  },
+  "items": {
+    "language": {
+      "title": "Preferred Language",
+      "description": "App display language"
+    },
+    "currency": {
+      "title": "Default Currency",
+      "description": "Primary currency for budgets and commute"
+    },
+    "notifications": {
+      "title": "Threshold Notifications",
+      "description": "Alerted at 80% and 100% daily cap"
+    },
+    "spotRadius": {
+      "title": "Default Spot Radius",
+      "description": "Default perimeter for new transit spots",
+      "unit": "meters"
+    },
+    "batterySaver": {
+      "title": "Battery Saver Geofencing",
+      "description": "Adaptive polling when stationary"
+    },
+    "signOut": {
+      "title": "Sign Out",
+      "description": "End current session on this device",
+      "confirmTitle": "Sign Out",
+      "confirmMessage": "Are you sure you want to sign out of SpendSpot?",
+      "cancel": "Cancel",
+      "confirm": "Sign Out"
+    }
+  },
+  "profile": {
+    "proBadge": "Pro: Commute Smart",
+    "freeBadge": "Free Member",
+    "editProfile": "Edit Profile"
+  },
+  "sections": {
+    "preferences": "PREFERENCES",
+    "geofence": "GEOFENCE & LOCATION",
+    "account": "ACCOUNT"
+  },
+  "toasts": {
+    "languageUpdated": "Language updated",
+    "currencyUpdated": "Currency updated",
+    "notificationsEnabled": "Threshold notifications enabled",
+    "notificationsDisabled": "Threshold notifications disabled",
+    "batterySaverEnabled": "Battery saver mode activated",
+    "batterySaverDisabled": "Battery saver mode deactivated",
+    "radiusUpdated": "Default spot radius updated to {{radius}}m",
+    "errorUpdate": "Failed to update preference"
+  }
+}
