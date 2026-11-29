@@ -7,8 +7,8 @@ import { screenOptions } from "../_layout";
 
 /**
  * Authentication route group layout configuring seamless Stack navigation
- * for login, registration, and future credential recovery screens.
- * Restricted to guest users via GuestOnlyProvider.
+ * for onboarding, login, registration, password recovery, and auth callbacks.
+ * Protected by GuestOnlyProvider (with recovery flow bypass).
  */
 export default function AuthLayout() {
   return (
@@ -19,8 +19,11 @@ export default function AuthLayout() {
           headerShown: false,
         }}
       >
+        <Stack.Screen name="onboarding" options={{ headerShown: false }} />
         <Stack.Screen name="login" options={{ title: "Log In" }} />
         <Stack.Screen name="register" options={{ title: "Create Account" }} />
+        <Stack.Screen name="reset-password" options={{ title: "Reset Password" }} />
+        <Stack.Screen name="callback" options={{ headerShown: false }} />
       </Stack>
     </GuestOnlyProvider>
   );

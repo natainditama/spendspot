@@ -17,7 +17,7 @@ interface CallbackErrorState {
 }
 
 /**
- * Route handler for OAuth, Magic Link, and Password Recovery deep link callbacks (`/auth/callback`).
+ * Route handler for OAuth, Magic Link, and Password Recovery deep link callbacks (`/callback` or `/(auth)/callback`).
  * Extracts tokens/codes from deep link query params or hash fragments.
  * Establishes Supabase session, navigates to `/reset-password` for recovery links,
  * or transitions to the dashboard/setup wizard for authentication logins.

@@ -33,7 +33,7 @@ export default function ResetPasswordRoute() {
       if (setupStatus.isCompleted) {
         router.replace("/(dashboard)" as never);
       } else {
-        router.replace("/(setup)" as never);
+        router.replace("/setup" as never);
       }
     } else {
       toast.error(i18n.t("auth:resetPassword.title", "Set New Password"), {

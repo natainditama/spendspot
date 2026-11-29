@@ -52,6 +52,11 @@ export async function redirectSystemPath({ path }: { path: string; initial: bool
     }
     target = target.replace(/^\/+/, "/");
 
+    // 6. Normalize /auth/callback to /callback to match (auth)/callback route
+    if (target.startsWith("/auth/callback")) {
+      target = target.replace(/^\/auth\/callback/, "/callback");
+    }
+
     if (!target || target === "/") {
       return "/";
     }
